@@ -1,0 +1,5 @@
+name: ai-gallery
+
+include:
+  - path: ./ai-gallery-backend/docker-compose.yml
+  - path: ./ai-gallery-frontend/docker-compose.yml

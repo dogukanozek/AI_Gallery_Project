@@ -1,0 +1,8 @@
+# Independent git repositories cloned/managed by start.sh
+ai-gallery-backend/
+ai-gallery-frontend/
+
+# Local environment & OS files
+.env
+.DS_Store
+Thumbs.db
