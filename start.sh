@@ -14,6 +14,7 @@ DO_UPDATE=0
 DO_BUILD=0
 DO_PROD=0
 DO_DOWN=0
+DO_RESET=0
 
 usage() {
   cat <<'EOF'
@@ -24,6 +25,7 @@ Options:
   --build    Rebuild Docker images before starting
   --prod     Start frontend with production Nginx profile (port 3000)
   --down     Stop all running services
+  --reset    Stop services and remove Postgres/Redis volumes (fresh DB)
   -h, --help Show this help message
 EOF
 }
@@ -34,6 +36,7 @@ for arg in "$@"; do
     --build)  DO_BUILD=1 ;;
     --prod)   DO_PROD=1 ;;
     --down)   DO_DOWN=1 ;;
+    --reset)  DO_RESET=1 ;;
     -h|--help) usage; exit 0 ;;
     *)
       echo "Unknown option: $arg" >&2
@@ -103,6 +106,12 @@ wait_for_health() {
 }
 
 check_dependencies
+
+if [ "$DO_RESET" -eq 1 ]; then
+  echo "Stopping AI Gallery services and deleting Postgres/Redis volumes ..."
+  docker compose down -v
+  exit 0
+fi
 
 if [ "$DO_DOWN" -eq 1 ]; then
   echo "Stopping AI Gallery services ..."

@@ -231,6 +231,17 @@ docker exec ai_gallery_backend python manage.py scan_library --enqueue
 
 # Senkron olarak dogrudan calistirir ve JSON ozet basar
 docker exec ai_gallery_backend python manage.py scan_library
+
+# Eksik semantic_embedding vektorlerini yeniden uretir (backfill)
+docker exec ai_gallery_backend python manage.py backfill_semantic --enqueue
+```
+
+### Temiz Sıfırlama (Veritabanı ve Redis)
+`ai-gallery-backend/docker-compose.yml` içindeki Docker volume adları sabittir (`ai-gallery-backend_postgres_data`, `ai-gallery-backend_redis_data`). Proje klasörü silinip yeniden indirilse bile eski veritabanı korunur. Tamamen temiz bir kurulum için:
+```bash
+./start.sh --reset
+# veya doğrudan:
+docker compose down -v
 ```
 
 ### Backend Testleri
